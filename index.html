@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ирина Иовченко. Недвижимость</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+      color: #333;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #0088cc;
+      font-size: 20px;
+    }
+    .section-title {
+      font-weight: bold;
+      margin: 20px 0 10px 0;
+      color: #333;
+    }
+    .carousel {
+      display: flex;
+      overflow-x: scroll;
+      gap: 10px;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+    .card {
+      min-width: 200px;
+      background: #f9f9f9;
+      padding: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      position: relative;
+    }
+    .card:hover {
+      transform: scale(1.02);
+    }
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-weight: bold;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .card-desc {
+      font-size: 12px;
+      color: #666;
+    }
+    .video-container {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      background: #000;
+      margin: 15px 0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .video-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #0088cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    .contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .contact-btn {
+      width: 100%;
+      padding: 12px;
+      background: #4a6fa5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Главный экран -->
+    <h2>📌 Ирина Иовченко. Недвижимость</h2>
+
+    <!-- Актуальное -->
+    <div class="section-title">Актуальное</div>
+    <div class="carousel">
+      <div class="card" onclick="openPage('invest')">
+        <img src="https://via.placeholder.com/200x120?text=Инвестиции" alt="Инвестиции">
+        <div class="card-title">Совместные инвестиции</div>
+        <div class="card-desc">Доходность 30% годовых</div>
+      </div>
+      <div class="card" onclick="openPage('buyers')">
+        <img src="https://via.placeholder.com/200x120?text=Для+покупателей" alt="Для покупателей">
+        <div class="card-title">Для покупателей</div>
+        <div class="card-desc">Как купить без стресса</div>
+      </div>
+      <div class="card" onclick="openPage('mortgage')">
+        <img src="https://via.placeholder.com/200x120?text=Ипотека" alt="Ипотека">
+        <div class="card-title">Ипотека</div>
+        <div class="card-desc">Оформление под стандартные ставки</div>
+      </div>
+      <div class="card" onclick="openPage('remote')">
+        <img src="https://via.placeholder.com/200x120?text=Дистанционно" alt="Дистанционно">
+        <div class="card-title">Дистанционная продажа</div>
+        <div class="card-desc">Безопасно и комфортно</div>
+      </div>
+    </div>
+
+    <!-- Налоги в недвижимости -->
+    <div class="section-title">Налоги в недвижимости</div>
+    <div class="carousel">
+      <div class="card" onclick="openPage('tax1')">
+        <img src="https://via.placeholder.com/200x120?text=Налоги+при+продаже" alt="Налоги при продаже">
+        <div class="card-title">Налоги при продаже</div>
+        <div class="card-desc">Квартиры в новостройке</div>
+      </div>
+      <div class="card" onclick="openPage('tax2')">
+        <img src="https://via.placeholder.com/200x120?text=Ипотечный+налог" alt="Ипотечный налог">
+        <div class="card-title">Ипотечный налог</div>
+        <div class="card-desc">Что нужно знать</div>
+      </div>
+      <div class="card" onclick="openPage('tax3')">
+        <img src="https://via.placeholder.com/200x120?text=Подача+сроков" alt="Подача сроков">
+        <div class="card-title">Подача сроков</div>
+        <div class="card-desc">Оплата налогов</div>
+      </div>
+    </div>
+
+    <!-- Стратегии заработка -->
+    <div class="section-title">Стратегии заработка на коммерческой недвижимости</div>
+    <div class="carousel">
+      <div class="card" onclick="openPage('strategy1')">
+        <img src="https://via.placeholder.com/200x120?text=Офлайн-мероприятия" alt="Офлайн-мероприятия">
+        <div class="card-title">Офлайн-мероприятия</div>
+        <div class="card-desc">Краснодар</div>
+      </div>
+      <div class="card" onclick="openPage('strategy2')">
+        <img src="https://via.placeholder.com/200x120?text=Основные+стратегии" alt="Основные стратегии">
+        <div class="card-title">Основные стратегии</div>
+        <div class="card-desc">Коммерческая недвижимость</div>
+      </div>
+      <div class="card" onclick="openPage('strategy3')">
+        <img src="https://via.placeholder.com/200x120?text=План+развития" alt="План развития">
+        <div class="card-title">План развития</div>
+        <div class="card-desc">На 2025 год</div>
+      </div>
+    </div>
+
+    <!-- Выбрать дом / квартиру -->
+    <div class="section-title">Выбрать Дом</div>
+    <div class="carousel">
+      <div class="card" onclick="openPage('house1')">
+        <img src="https://via.placeholder.com/200x120?text=Дом+Изумрудный" alt="Дом Изумрудный">
+        <div class="card-title">Дом Изумрудный</div>
+        <div class="card-desc">6 700 000 ₽</div>
+      </div>
+      <div class="card" onclick="openPage('house2')">
+        <img src="https://via.placeholder.com/200x120?text=Дом+Изумрудный" alt="Дом Изумрудный">
+        <div class="card-title">Дом Изумрудный</div>
+        <div class="card-desc">6 900 000 ₽</div>
+      </div>
+      <div class="card" onclick="openPage('house3')">
+        <img src="https://via.placeholder.com/200x120?text=Дом+под+ипотеку" alt="Дом под ипотеку">
+        <div class="card-title">Дом под ипотеку</div>
+        <div class="card-desc">6 600 000 ₽</div>
+      </div>
+    </div>
+
+    <!-- Кнопка консультации -->
+    <button onclick="contact()">📩 Бесплатная консультация</button>
+
+    <!-- Контакты -->
+    <div class="section-title">Связаться с Ириной</div>
+    <div class="contact-buttons">
+      <button class="contact-btn" onclick="sendMessage('telegram')">Написать Ирине в Telegram</button>
+      <button class="contact-btn" onclick="sendMessage('whatsapp')">Написать Ирине в WhatsApp</button>
+      <button class="contact-btn" onclick="sendMessage('instagram')">Мой Инстаграм</button>
+      <button class="contact-btn" onclick="sendMessage('youtube')">Мой Ютуб</button>
+      <button class="contact-btn" onclick="sendMessage('vk')">Группа ВКонтакте</button>
+    </div>
+
+    <!-- Футер -->
+    <div class="footer">
+      Хотите себе такое приложение?<br>
+      Наталья Белова сделает за вас с текстами и фото
+    </div>
+  </div>
+
+  <script>
+    // Говорим Telegram: приложение готово
+    Telegram.WebApp.ready();
+    Telegram.WebApp.expand();
+
+    // Функция открытия страницы
+    function openPage(page) {
+      let title = "";
+      let content = "";
+
+      switch(page) {
+        case 'invest':
+          title = "Совместные инвестиции с доходностью 30% годовых";
+          content = "Совместные инвестиции в дома Краснодара. Участие от 200 000 ₽. Доходность 30% годовых.";
+          break;
+        case 'buyers':
+          title = "Для покупателей";
+          content = "Как купить квартиру без стресса. Видео загружается...";
+          break;
+        case 'mortgage':
+          title = "Ипотека";
+          content = "Наш любой объект можно оформить в ипотеку под стандартные ставки. Есть брокер, помогает с открытием ипотеки.";
+          break;
+        case 'remote':
+          title = "Дистанционная продажа объектов в Краснодаре";
+          content = "Дистанционная продажа очень популярна в Краснодаре. У меня отработанный алгоритм оформления таких сделок. Максимально безопасны для продавца и покупателя.";
+          break;
+        default:
+          title = "Страница";
+          content = "Это страница " + page;
+      }
+
+      // Показываем popup с информацией
+      Telegram.WebApp.showPopup({
+        title: title,
+        message: content,
+        buttons: [{ type: "ok" }]
+      });
+    }
+
+    // Функция отправки запроса на консультацию
+    function contact() {
+      const data = {
+        action: "consultation",
+        user_id: Telegram.WebApp.initDataUnsafe.user?.id || 'unknown',
+        username: Telegram.WebApp.initDataUnsafe.user?.username || 'no_username',
+        timestamp: new Date().toLocaleString()
+      };
+
+      Telegram.WebApp.sendData(JSON.stringify(data));
+
+      Telegram.WebApp.showPopup({
+        title: "✅ Запрос отправлен!",
+        message: "Наши менеджеры свяжутся с вами в течение часа.",
+        buttons: [{ type: "ok" }]
+      });
+
+      setTimeout(() => Telegram.WebApp.close(), 2500);
+    }
+
+    // Функция отправки сообщения (Telegram, WhatsApp и т.д.)
+    function sendMessage(platform) {
+      let url = "";
+      switch(platform) {
+        case 'telegram':
+          url = "https://t.me/Irina_iovchenko_bot";
+          break;
+        case 'whatsapp':
+          url = "https://wa.me/79991234567";
+          break;
+        case 'instagram':
+          url = "https://instagram.com/irina iovchenko";
+          break;
+        case 'youtube':
+          url = "https://youtube.com/@irinaiovchenko";
+          break;
+        case 'vk':
+          url = "https://vk.com/nedv.krasnodar";
+          break;
+      }
+
+      // Открываем ссылку в новом окне (внутри Telegram это работает через WebApp)
+      Telegram.WebApp.openLink(url);
+    }
+  </script>
+</body>
+</html>
